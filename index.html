@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a101b">
+  <title>RescueSense AI | Smart Rescue Monitoring</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon">R</div>
+    <div>
+      <h2>RESCUESENSE</h2>
+      <small>AI RESCUE SYSTEM</small>
+    </div>
+  </div>
+
+  <div class="nav-label">MAIN MENU</div>
+  <a class="nav active" href="#overview">▦ Dashboard</a>
+  <a class="nav" href="#sensors">⌁ Sensor monitoring</a>
+  <a class="nav" href="#ai-panel">✧ AI analysis</a>
+  <a class="nav" href="#location-panel">◎ Location</a>
+  <a class="nav" href="#history">◷ Event history</a>
+
+  <div class="side-status">
+    <span class="pulse"></span>
+    <span id="sideConnection">CONNECTING</span>
+    <small>Firebase cloud connection</small>
+  </div>
+</aside>
+
+<main class="main-content">
+
+  <header class="topbar" id="overview">
+    <div>
+      <span class="eyebrow">EMERGENCY RESPONSE TECHNOLOGY</span>
+      <h1>Rescue Monitoring Dashboard</h1>
+      <p>Smart Human Life Detection and Localization System</p>
+    </div>
+
+    <div class="top-right">
+      <div class="clock-box">
+        <small>LOCAL TIME</small>
+        <strong id="liveClock">--:--:--</strong>
+        <span id="liveDate">Loading date...</span>
+      </div>
+      <div class="connection-badge" id="connectionStatus">
+        <span class="pulse"></span> CONNECTING
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN STATUS -->
+  <section class="hero-status">
+    <div>
+      <span class="eyebrow">CURRENT SENSOR STATUS</span>
+      <h2 id="detectionStatus">WAITING FOR DATA</h2>
+      <p id="detectionMessage">Connecting to Firebase Realtime Database...</p>
+      <span class="updated-text">Last received: <b id="lastReceived">--</b></span>
+    </div>
+    <div class="hero-symbol">⌖</div>
+  </section>
+
+  <!-- SUMMARY CARDS -->
+  <section class="summary-grid">
+    <article class="summary-card">
+      <span class="card-label">FIREBASE STATUS</span>
+      <h2 id="firebaseStatus">CONNECTING</h2>
+      <p>Realtime database</p>
+    </article>
+
+    <article class="summary-card">
+      <span class="card-label">MOVEMENT FLAG</span>
+      <h2 id="movementValue">--</h2>
+      <p>0 = No motion · 1 = Motion</p>
+    </article>
+
+    <article class="summary-card">
+      <span class="card-label">SENSOR ACTIVITY INDEX</span>
+      <h2 id="activityValue">--%</h2>
+      <p>Experimental sensor heuristic</p>
+    </article>
+
+    <article class="summary-card">
+      <span class="card-label">HUMAN VERIFICATION</span>
+      <h2 id="humanStatus">NOT VERIFIED</h2>
+      <p>Requires validated AI model</p>
+    </article>
+  </section>
+
+  <!-- SENSOR MONITOR -->
+  <section class="two-column" id="sensors">
+
+    <article class="panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">LIVE MONITORING</span>
+          <h2>Accelerometer readings</h2>
+        </div>
+        <span class="live-tag">● LIVE</span>
+      </div>
+
+      <div class="axis-grid">
+        <div class="axis-card">
+          <span>X AXIS</span>
+          <strong id="xValue">--</strong>
+          <small>ADXL335 raw ADC</small>
+        </div>
+
+        <div class="axis-card">
+          <span>Y AXIS</span>
+          <strong id="yValue">--</strong>
+          <small>ADXL335 raw ADC</small>
+        </div>
+
+        <div class="axis-card">
+          <span>Z AXIS</span>
+          <strong id="zValue">--</strong>
+          <small>ADXL335 raw ADC</small>
+        </div>
+      </div>
+
+      <div class="sensor-footer">
+        <span>Sensor: ADXL335</span>
+        <span>Controller: ESP32</span>
+      </div>
+    </article>
+
+    <!-- AI PANEL -->
+    <article class="panel ai-panel" id="ai-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">INTELLIGENCE MODULE</span>
+          <h2>AI Sensor Analysis</h2>
+        </div>
+        <span class="ai-tag">AI PROTOTYPE</span>
+      </div>
+
+      <div class="ai-center">
+        <div class="activity-ring" id="activityRing">
+          <div>
+            <strong id="ringValue">--%</strong>
+            <small>ACTIVITY</small>
+          </div>
+        </div>
+
+        <div class="ai-result">
+          <span class="card-label">SENSOR INTERPRETATION</span>
+          <h3 id="aiResult">Awaiting sensor data</h3>
+          <p id="aiExplanation">Analysis will appear when Firebase data arrives.</p>
+        </div>
+      </div>
+
+      <div class="ai-details">
+        <div>
+          <span>Movement input</span>
+          <strong id="aiMovement">--</strong>
+        </div>
+        <div>
+          <span>Analysis mode</span>
+          <strong>Heuristic demo</strong>
+        </div>
+        <div>
+          <span>Human presence</span>
+          <strong id="aiHuman">Unverified</strong>
+        </div>
+      </div>
+
+      <p class="disclaimer">
+        Experimental sensor analysis only. This is not a trained AI model
+        and does not confirm human presence or life.
+      </p>
+    </article>
+
+  </section>
+
+  <!-- LOCATION AND SYSTEM -->
+  <section class="two-column">
+
+    <article class="panel" id="location-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">RESCUE COORDINATION</span>
+          <h2>Location information</h2>
+        </div>
+        <span class="location-tag">NO GPS</span>
+      </div>
+
+      <div class="location-display">
+        <div class="map-symbol">◎</div>
+        <h3>Location unavailable</h3>
+        <p>No GPS module or coordinates are currently connected.</p>
+      </div>
+
+      <div class="location-details">
+        <div>
+          <span>Latitude</span>
+          <strong>Unavailable</strong>
+        </div>
+        <div>
+          <span>Longitude</span>
+          <strong>Unavailable</strong>
+        </div>
+        <div>
+          <span>Rescue zone</span>
+          <strong>Not configured</strong>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">DEVICE HEALTH</span>
+          <h2>System information</h2>
+        </div>
+      </div>
+
+      <div class="system-row">
+        <div>
+          <strong>ESP32 Receiver</strong>
+          <small>Firebase data source</small>
+        </div>
+        <span id="receiverStatus">WAITING</span>
+      </div>
+
+      <div class="system-row">
+        <div>
+          <strong>Firebase Database</strong>
+          <small>rescue/status</small>
+        </div>
+        <span id="databaseStatus">CONNECTING</span>
+      </div>
+
+      <div class="system-row">
+        <div>
+          <strong>Wireless communication</strong>
+          <small>ESP-NOW · No LoRa</small>
+        </div>
+        <span class="good">ESP-NOW</span>
+      </div>
+
+      <div class="system-row">
+        <div>
+          <strong>Last database timestamp</strong>
+          <small>Value received from ESP32</small>
+        </div>
+        <span id="updatedAt">--</span>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- EVENT HISTORY -->
+  <section class="panel history-panel" id="history">
+    <div class="panel-heading">
+      <div>
+        <span class="eyebrow">MONITORING RECORDS</span>
+        <h2>Live event history</h2>
+      </div>
+      <button id="clearHistory">Clear history</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>TIME</th>
+            <th>X</th>
+            <th>Y</th>
+            <th>Z</th>
+            <th>MOVEMENT</th>
+            <th>STATUS</th>
+          </tr>
+        </thead>
+        <tbody id="historyRows">
+          <tr>
+            <td colspan="6" class="empty">Waiting for Firebase data...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <strong>RESCUESENSE AI</strong>
+    <p>SMART HUMAN LIFE DETECTION AND LOCALIZATION SYSTEM</p>
+    <span>AI prototype · Firebase real-time monitoring</span>
+  </footer>
+
+</main>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
